@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suzuki GSX-R1000R</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f3f4f6;
+        color: #111827;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #f3f4f6;
+      }
+
+      .card {
+        width: min(540px, 100%);
+        background: #ffffff;
+        border-radius: 32px;
+        box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12);
+        overflow: hidden;
+      }
+
+      .card__header {
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .card__title {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .card__close {
+        width: 32px;
+        height: 32px;
+        border: none;
+        background: transparent;
+        color: #6b7280;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+
+      .card__image {
+        width: 100%;
+        min-height: 260px;
+        background: linear-gradient(180deg, #e5e7eb 0%, #f3f4f6 100%);
+        display: grid;
+        place-items: center;
+      }
+
+      .card__image::before {
+        content: "";
+        width: 90%;
+        height: 90%;
+        background: #e2e8f0;
+        border-radius: 24px;
+      }
+
+      .card__body {
+        padding: 24px;
+      }
+
+      .price-row,
+      .spec-grid,
+      .highlights {
+        margin-top: 24px;
+      }
+
+      .label {
+        display: block;
+        font-size: 0.94rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 12px;
+      }
+
+      .price {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .color-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .color-swatch {
+        width: 36px;
+        height: 24px;
+        border-radius: 999px;
+        box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 2px solid transparent;
+      }
+
+      .color-swatch:hover {
+        transform: scale(1.1);
+      }
+
+      .color-swatch.active {
+        border: 2px solid #1f2937;
+        box-shadow: 0 0 0 3px rgba(31, 41, 55, 0.15), inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+      }
+
+      .color-swatch.black { background: #111827; }
+      .color-swatch.red { background: #dc2626; }
+      .color-swatch.blue { background: #2563eb; }
+
+      .row-between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .separator {
+        height: 1px;
+        background: #e5e7eb;
+        border: none;
+        margin: 32px 0 0;
+      }
+
+      .spec-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .spec-card {
+        padding: 18px 16px;
+        border: 1px solid #3b82f6;
+        border-radius: 18px;
+      }
+
+      .spec-card__label {
+        margin: 0 0 8px;
+        font-size: 0.9rem;
+        color: #6b7280;
+      }
+
+      .spec-card__value {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: #111827;
+      }
+
+      .section-heading {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .highlights {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 24px;
+        padding-top: 18px;
+      }
+
+      .highlights li {
+        margin: 0;
+        padding-left: 20px;
+        position: relative;
+        color: #111827;
+        line-height: 1.7;
+      }
+
+      .highlights li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        top: 0;
+        color: #111827;
+      }
+
+      .cta-container {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .cta {
+        border: none;
+        border-radius: 16px;
+        padding: 18px 20px;
+        font-size: 1rem;
+        font-weight: 700;
+        background: #003399;
+        color: #ffffff;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: background 0.2s ease;
+      }
+
+      .cta:hover {
+        background: #002266;
+      }
+
+      .cta.secondary {
+        background: #003399;
+        color: #ffffff;
+        border: none;
+      }
+
+      .cta.secondary:hover {
+        background: #002266;
+      }
+
+      .cta svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      @media (max-width: 520px) {
+        .card {
+          border-radius: 24px;
+        }
+
+        .row-between {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .spec-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .highlights {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="card">
+      <header class="card__header">
+        <h1 class="card__title">Suzuki GSX-R1000R</h1>
+        <button class="card__close" aria-label="Tutup">✕</button>
+      </header>
+
+      <div class="card__image"></div>
+
+      <section class="card__body">
+        <div class="row-between">
+          <div>
+            <p class="label">Harga OTR Surabaya</p>
+            <h2 class="price">Rp 450.000.000</h2>
+          </div>
+          <div>
+            <p class="label">Pilihan Warna</p>
+            <div class="color-group">
+              <span class="color-swatch black active" data-color="black" onclick="selectColor(this)"></span>
+              <span class="color-swatch red" data-color="red" onclick="selectColor(this)"></span>
+              <span class="color-swatch blue" data-color="blue" onclick="selectColor(this)"></span>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-heading" style="margin-top: 32px;">Spesifikasi</h2>
+        <div class="spec-grid">
+          <div class="spec-card">
+            <p class="spec-card__label">Mesin</p>
+            <p class="spec-card__value">999cc, 4-Cylinder</p>
+          </div>
+          <div class="spec-card">
+            <p class="spec-card__label">Transmisi</p>
+            <p class="spec-card__value">6-Speed Manual</p>
+          </div>
+          <div class="spec-card">
+            <p class="spec-card__label">Konsumsi BBM</p>
+            <p class="spec-card__value">20 km/L</p>
+          </div>
+          <div class="spec-card">
+            <p class="spec-card__label">Berat</p>
+            <p class="spec-card__value">202 kg</p>
+          </div>
+        </div>
+
+        <hr class="separator" />
+
+        <h2 class="section-heading">Keunggulan</h2>
+        <ul class="highlights">
+          <li>Suzuki Racing Variable Valve Timing</li>
+          <li>Ride-by-Wire Throttle System</li>
+          <li>ABS Brake System</li>
+          <li>Quick Shift System</li>
+        </ul>
+
+        <div class="cta-container">
+          <button class="cta secondary" type="button">Lebih Lengkap</button>
+          <button class="cta" type="button" onclick="location.href='../HASIL KALKULATOR/index_hk.html'">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 7H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M8 11H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <rect x="6" y="14" width="12" height="5" rx="2" stroke="currentColor" stroke-width="2"></rect>
+            </svg>
+            Hitung Kredit
+          </button>
+        </div>
+      </section>
+    </article>
+    <script>
+      function selectColor(element) {
+        const colorGroup = element.parentElement;
+        const swatches = colorGroup.querySelectorAll('.color-swatch');
+        swatches.forEach(swatch => swatch.classList.remove('active'));
+        element.classList.add('active');
+      }
+    </script>
+  </body>
+</html>

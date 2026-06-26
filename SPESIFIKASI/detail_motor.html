@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Detail Motor Suzuki</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, sans-serif; background: #f3f4f6; color: #111827; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f3f4f6; }
+      
+      .detail-card { width: min(540px, 100%); background: #ffffff; border-radius: 32px; box-shadow: 0 24px 80px rgba(15, 23, 42, 0.12); overflow: hidden; }
+      .card__header { padding: 24px; display: flex; align-items: center; justify-content: space-between; }
+      .motor-title { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; }
+      .close-button { border: none; background: transparent; color: #6b7280; font-size: 1.2rem; cursor: pointer; text-decoration: none; }
+      
+      .visual-box { width: 100%; min-height: 260px; background: linear-gradient(180deg, #e5e7eb 0%, #f3f4f6 100%); display: grid; place-items: center; }
+      .card__body { padding: 24px; }
+      
+      .meta-container { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+      .label { display: block; font-size: 0.94rem; font-weight: 600; color: #374151; margin-bottom: 8px; }
+      .price { margin: 0; font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: #003399; }
+      
+      .color-selection { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+      .color-swatch { width: 36px; height: 24px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08); cursor: pointer; transition: all 0.2s ease; border: 2px solid transparent; display: inline-block; }
+      .color-swatch:hover { transform: scale(1.1); }
+      
+      .separator { height: 1px; background: #e5e7eb; border: none; margin: 32px 0 24px; }
+      .spec-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; }
+      .spec-card { padding: 18px 16px; border: 1px solid #3b82f6; border-radius: 18px; }
+      .spec-card__label { margin: 0 0 8px; font-size: 0.9rem; color: #6b7280; }
+      .spec-card__value { margin: 0; font-size: 1rem; font-weight: 700; color: #111827; }
+      
+      .section-heading { margin: 32px 0 0; font-size: 1.1rem; font-weight: 700; border-left: 3px solid #003399; padding-left: 8px; }
+      .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 16px; padding-left: 20px; }
+      .highlights li { line-height: 1.7; color: #374151; }
+      
+      .cta-container { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .cta { border: none; border-radius: 16px; padding: 18px 20px; font-size: 1rem; font-weight: 700; background: #003399; color: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.2s ease; text-decoration: none;}
+      .cta:hover { background: #002266; }
+      .cta.secondary { background: #ffffff; color: #003399; border: 1px solid #003399; }
+      .cta.secondary:hover { background: #eef2ff; }
+    </style>
+  </head>
+  <body>
+
+    <article class="detail-card">
+      <header class="card__header">
+        <h1 class="motor-title" id="motorTitle">Memuat...</h1>
+        <a href="katalog.html" class="close-button">✕</a>
+      </header>
+
+      <div class="visual-box">
+        <img id="motor-img" src="" alt="Motor" style="width: 100%; height: 100%; object-fit: contain; display: none; padding: 10px;" />
+      </div>
+
+      <section class="card__body">
+        <div class="meta-container">
+          <div>
+            <p class="label">Harga OTR Jawa Timur</p>
+            <h2 class="price" id="motor-harga">-</h2>
+          </div>
+          <div style="text-align: right;">
+            <p class="label">Pilihan Warna</p>
+            <div class="color-selection"><span>Memuat...</span></div>
+          </div>
+        </div>
+
+        <h2 class="section-heading">Spesifikasi</h2>
+        <div class="spec-grid">
+          <div class="spec-card"><p class="spec-card__label">Mesin</p><p class="spec-card__value" id="spec-mesin">-</p></div>
+          <div class="spec-card"><p class="spec-card__label">Transmisi</p><p class="spec-card__value" id="spec-transmisi">-</p></div>
+          <div class="spec-card"><p class="spec-card__label">Konsumsi BBM</p><p class="spec-card__value" id="spec-bbm">-</p></div>
+          <div class="spec-card"><p class="spec-card__label">Berat</p><p class="spec-card__value" id="spec-berat">-</p></div>
+        </div>
+
+        <h2 class="section-heading">Keunggulan</h2>
+        <ul class="highlights" id="motor-keunggulan"></ul>
+
+        <div class="cta-container">
+          <button class="cta secondary" id="btn-video">Lebih Lengkap</button>
+          <button class="cta" onclick="hitungKredit()">Hitung Kredit</button>
+        </div>
+      </section>
+    </article>
+
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const motorId = urlParams.get('id');
+      const formatRupiah = (a) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(a);
+
+      async function loadDetail() {
+        try {
+          const res = await fetch('/api/motors');
+          const data = await res.json();
+          const motor = data.motors.find(m => m.id == motorId);
+
+          if (!motor) return;
+
+          document.getElementById('motorTitle').innerText = motor.nama_motor;
+          document.getElementById('motor-harga').innerText = formatRupiah(motor.harga);
+          document.getElementById('spec-mesin').innerText = motor.mesin;
+          document.getElementById('spec-transmisi').innerText = motor.transmisi;
+          document.getElementById('spec-bbm').innerText = motor.konsumsi_bbm;
+          document.getElementById('spec-berat').innerText = motor.berat;
+          
+          const list = document.getElementById('motor-keunggulan');
+          motor.keunggulan.split('\n').forEach(item => list.innerHTML += `<li>${item}</li>`);
+
+          // Penanganan Warna (dari string API)
+          const img = document.getElementById('motor-img');
+          const container = document.querySelector('.color-selection');
+          img.src = `source/${motor.gambar_motor}`;
+          img.style.display = 'block';
+
+          container.innerHTML = '';
+          if (motor.pilihan_warna) {
+            motor.pilihan_warna.split(',').forEach((hex, i) => {
+              const s = document.createElement('span');
+              s.className = 'color-swatch';
+              s.style.backgroundColor = hex.trim();
+              if (i === 0) s.style.border = '2px solid #003399';
+              s.onclick = function() {
+                container.querySelectorAll('.color-swatch').forEach(el => el.style.border = '2px solid transparent');
+                this.style.border = '2px solid #003399';
+              };
+              container.appendChild(s);
+            });
+          }
+        } catch(e) { console.error(e); }
+      }
+      window.onload = loadDetail;
+      function hitungKredit() { location.href = '../HASIL KALKULATOR/index_hk.html'; }
+    </script>
+  </body>
+</html>
